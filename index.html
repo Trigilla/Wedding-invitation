@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr and Ms Aydalla</title>
+<style>
+  body { font-family: Georgia, serif; text-align: center; margin: 0; min-height: 100vh;
+         color: #4a1d34; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201600%20900%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27s%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23d9ccf2%27/%3E%3Cstop%20offset%3D%27.6%27%20stop-color%3D%27%23ffd9e2%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ffe8c9%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%271600%27%20height%3D%27900%27%20fill%3D%27url%28%23s%29%27/%3E%3Ccircle%20cx%3D%271220%27%20cy%3D%27520%27%20r%3D%27110%27%20fill%3D%27%23fff3d6%27/%3E%3Cpath%20d%3D%27M0%20640Q350%20500%20750%20640T1600%20590V900H0Z%27%20fill%3D%27%23d69ab8%27/%3E%3Cpath%20d%3D%27M0%20750Q450%20640%20900%20760T1600%20720V900H0Z%27%20fill%3D%27%23a85c82%27/%3E%3C/svg%3E") center / cover fixed; }
+  nav { background: #7d2a4f; padding: 16px; display: flex; justify-content: flex-end; align-items: center; }
+  .logo { margin: 0 auto 0 0; width: 44px; height: 44px; line-height: 44px; text-align: center; border-radius: 50%; background: white; color: #7d2a4f; font-style: italic; font-weight: bold; }
+  nav a { color: white; margin: 0 14px; text-decoration: none; }
+  h1 { font-size: clamp(2rem, 8vw, 4rem); font-style: italic; margin: 60px 16px 0; }
+  .heart { font-size: 2rem; color: #b23a63; margin: 8px; }
+  .btn { display: inline-block; background: #b23a63; color: white; padding: 14px 30px;
+         border-radius: 30px; cursor: pointer; transition: .3s; }
+  .btn:hover, .btn:focus-within { transform: translateY(-10px); box-shadow: 0 14px 20px #7d2a4f55; }
+  input { position: absolute; opacity: 0; width: 1px; }
+  #gallery { padding: 30px; }
+  img { width: 180px; height: 180px; object-fit: cover; margin: 8px;
+        border: 8px solid white; box-shadow: 0 4px 12px #0003; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
+<style>
+  body { background: #fdf9f3; color: #5c4a3a; }
+  body::before, body::after { content: ""; position: fixed; width: min(260px, 40vw); aspect-ratio: 1; pointer-events: none; z-index: -1; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cellipse%20cx%3D%27150%27%20cy%3D%2750%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2810%20150%2050%29%27/%3E%3Cellipse%20cx%3D%27215%27%20cy%3D%2735%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%28-25%20215%2035%29%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%27150%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2880%2050%20150%29%27/%3E%3Cellipse%20cx%3D%2735%27%20cy%3D%27220%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%28115%2035%20220%29%27/%3E%3Cellipse%20cx%3D%27120%27%20cy%3D%27110%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2845%20120%20110%29%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2728%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2790.4%27%20cy%3D%2750.4%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2779.2%27%20cy%3D%2785.6%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2740.8%27%20cy%3D%2785.6%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2729.6%27%20cy%3D%2750.4%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2719.2%27%20fill%3D%27%23c9a24b%27/%3E%3Ccircle%20cx%3D%27135%27%20cy%3D%2717%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27152.1%27%20cy%3D%2729.6%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27145.8%27%20cy%3D%2749.4%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27124.2%27%20cy%3D%2749.4%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27117.9%27%20cy%3D%2729.6%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27135%27%20cy%3D%2735%27%20r%3D%2710.799999999999999%27%20fill%3D%27%23c9a24b%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27115%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2754.0%27%20cy%3D%27129.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2747.0%27%20cy%3D%27151.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2723.0%27%20cy%3D%27151.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2716.0%27%20cy%3D%27129.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27135%27%20r%3D%2712.0%27%20fill%3D%27%23c9a24b%27/%3E%3C/svg%3E") center / contain no-repeat; }
+  body::before { top: 70px; left: 0; }
+  body::after { bottom: 0; right: 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cg%20transform%3D%27rotate%28180%20130%20130%29%27%3E%3Cellipse%20cx%3D%27150%27%20cy%3D%2750%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2810%20150%2050%29%27/%3E%3Cellipse%20cx%3D%27215%27%20cy%3D%2735%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%28-25%20215%2035%29%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%27150%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2880%2050%20150%29%27/%3E%3Cellipse%20cx%3D%2735%27%20cy%3D%27220%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%28115%2035%20220%29%27/%3E%3Cellipse%20cx%3D%27120%27%20cy%3D%27110%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2845%20120%20110%29%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2728%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2790.4%27%20cy%3D%2750.4%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2779.2%27%20cy%3D%2785.6%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2740.8%27%20cy%3D%2785.6%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2729.6%27%20cy%3D%2750.4%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2719.2%27%20fill%3D%27%23c9a24b%27/%3E%3Ccircle%20cx%3D%27135%27%20cy%3D%2717%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27152.1%27%20cy%3D%2729.6%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27145.8%27%20cy%3D%2749.4%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27124.2%27%20cy%3D%2749.4%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27117.9%27%20cy%3D%2729.6%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27135%27%20cy%3D%2735%27%20r%3D%2710.799999999999999%27%20fill%3D%27%23c9a24b%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27115%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2754.0%27%20cy%3D%27129.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2747.0%27%20cy%3D%27151.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2723.0%27%20cy%3D%27151.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2716.0%27%20cy%3D%27129.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27135%27%20r%3D%2712.0%27%20fill%3D%27%23c9a24b%27/%3E%3C/g%3E%3C/svg%3E"); }
+  nav { background: #fffdf9; border-bottom: 3px double #c9a24b; }
+  nav a { color: #7a5c2e; }
+  .logo { background: #c9a24b; color: white; }
+  h1 { font-family: "Great Vibes", cursive; font-style: normal; font-weight: 400; color: #9a7630; }
+  .heart { color: #c9a24b; }
+  .heart::before { content: "── "; }
+  .heart::after { content: " ──"; }
+  .btn, .post form button { background: #b08a3e; color: white; border: 0; border-radius: 30px; }
+  .post form button { padding: 8px 16px; }
+  .post { border: 1px solid #c9a24b; color: #5c4a3a; }
+</style>
+
+<style>
+  nav a { display: inline-block; background: #b08a3e; color: white; margin: 0 6px; padding: 10px 22px; border-radius: 30px; transition: .3s; }
+  nav a:hover, nav a:focus-visible { transform: translateY(-5px); box-shadow: 0 8px 12px #7a5c2e55; }
+</style>
+
+<style>@media (max-width:500px){ nav { padding:10px; } nav a { margin:0 2px; padding:8px 12px; } }</style>
+<nav><span class="logo">A</span><a href="aydalla.html">Home</a><a href="gallery.html">Gallery</a><a href="inbox.html">Login</a></nav>
+<h1>Mr and Ms Aydalla</h1>
+<div class="heart">♥</div>
+<div style="max-width:540px;margin:16px auto;padding:16px;background:white;border:2px solid #c9a24b;border-radius:16px">
+<p><input id="who" placeholder="Your name" aria-label="Your name" style="position:static;opacity:1;width:220px;padding:10px;text-align:center;border:1px solid #c9a24b;border-radius:30px"></p>
+<textarea id="caption" rows="3" placeholder="Add a caption" aria-label="Caption" style="box-sizing:border-box;width:100%;margin-bottom:14px;padding:10px;font:16px Georgia,serif;border:1px solid #c9a24b;border-radius:12px;resize:vertical"></textarea>
+<label class="btn">Upload pictures
+  <input type="file" accept="image/*" multiple onchange="show(this.files)">
+</label>
+<button id="open" class="btn" type="button" onclick="note.textContent=''; letter.showModal()">✉ Send anonymous message</button>
+<p style="line-height:1.7;margin:18px 0 0">Dear Mr and Ms Aydalla, may your home be filled with laughter, patience and love. Congratulations, and here’s to a lifetime of happy days together!</p>
+</div>
+<hr style="width:100%;border:0;border-top:2px solid #c9a24b;margin:24px 0">
+<p style="max-width:520px;margin:0 auto 20px;padding:0 20px;line-height:1.7">Welcome to our wedding page! We are Mr and Ms Aydalla, and we are so happy you are here. Please share your photos of our special day, then visit the gallery to leave a heart and a comment.</p>
+<p id="status"></p>
+
+<script>
+  function withStore(mode, run) {
+    const open = indexedDB.open('aydalla', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('photos', { autoIncrement: true });
+    open.onerror = () => alert('This browser could not open photo storage.');
+    open.onsuccess = () => run(open.result.transaction('photos', mode).objectStore('photos'));
+  }
+
+  try { who.value = localStorage.getItem('who') || ''; } catch (e) {}
+  who.oninput = () => { try { localStorage.setItem('who', who.value); } catch (e) {} };
+
+  function show(files) {
+    if (!files.length) return;
+    const list = [...files];
+    withStore('readwrite', store => {
+      const name = who.value.trim() || 'Guest';
+      store.add({ files: list, name, caption: caption.value.trim(), date: Date.now() });
+      store.transaction.oncomplete = () => { try { localStorage.removeItem('draft'); } catch (e) {} location.href = 'gallery.html'; };
+      store.transaction.onabort = () => status.textContent = 'Could not save. Storage may be full.';
+    });
+  }
+</script>
+
+<canvas id="fw" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:101"></canvas>
+<script>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const fw = document.getElementById('fw');
+    const ctx = fw.getContext('2d');
+    let sparks = [];
+    const size = () => { fw.width = innerWidth; fw.height = innerHeight; };
+    size();
+    addEventListener('resize', size);
+
+    function burst() {
+      const x = Math.random() * fw.width, y = Math.random() * fw.height * 0.6;
+      const color = ['#e0527a', '#c9a24b', '#8e6bd1', '#3fa7a0'][Math.floor(Math.random() * 4)];
+      for (let i = 0; i < 60; i++) {
+        const a = Math.random() * Math.PI * 2, v = Math.random() * 4 + 1;
+        sparks.push({ x, y, dx: Math.cos(a) * v, dy: Math.sin(a) * v, life: 1, color });
+      }
+    }
+    burst();
+    const timer = setInterval(burst, 900);
+    setTimeout(() => clearInterval(timer), 1900);
+    setTimeout(() => fw.remove(), 3000);
+
+    (function draw() {
+      ctx.clearRect(0, 0, fw.width, fw.height);
+      sparks = sparks.filter(s => s.life > 0);
+      for (const s of sparks) {
+        s.x += s.dx; s.y += s.dy; s.dy += 0.04; s.life -= 0.015;
+        ctx.globalAlpha = Math.max(s.life, 0);
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    })();
+  })();
+</script>
+
+<style>
+  #open { border: 0; font: inherit; margin: 6px; vertical-align: middle; }
+  #letter { width: min(90vw, 420px); box-sizing: border-box; border: 2px solid #c9a24b; border-radius: 16px; padding: 20px; background: #fffdf9; color: #5c4a3a; }
+  #letter textarea { width: 100%; box-sizing: border-box; padding: 10px; font: 16px Georgia, serif; border-radius: 12px; border: 1px solid #c9a24b; }
+  #letter button { border: 0; font: 15px Georgia, serif; margin: 10px 4px 0; }
+</style>
+<dialog id="letter">
+  <h2>Send an anonymous message</h2>
+  <textarea id="message" rows="6" placeholder="Dear Mr and Ms Aydalla..." aria-label="Your message"></textarea>
+  <button class="btn" type="button" onclick="sendLetter()">Send</button>
+  <button class="btn" type="button" onclick="letter.close()">Close</button>
+  <p id="note"></p>
+</dialog>
+<script>
+  function sendLetter() {
+    const text = message.value.trim();
+    if (!text) return;
+    try {
+      const all = JSON.parse(localStorage.getItem('letters')) || [];
+      all.push({ text, date: new Date().toLocaleDateString() });
+      localStorage.setItem('letters', JSON.stringify(all));
+      message.value = '';
+      note.textContent = 'Your message was saved to the couple’s inbox on this device.';
+    } catch (e) { note.textContent = 'Could not save your message.'; }
+  }
+</script>
+
+<script>
+  (() => {
+    const WEDDING_DATE = '2026-12-30'; // change to your wedding date
+    const days = Math.round((new Date(WEDDING_DATE + 'T00:00') - new Date().setHours(0, 0, 0, 0)) / 864e5);
+    const line = document.createElement('p');
+    line.textContent = days > 0 ? days + ' days until the wedding' : days === 0 ? 'Today is the wedding day!' : -days + ' days happily married';
+    document.querySelector('h1').after(line);
+    const left = document.createElement('small');
+    caption.maxLength = 300;
+    left.textContent = '0 / 300';
+    caption.after(left);
+    caption.oninput = () => left.textContent = caption.value.length + ' / 300';
+  })();
+</script>
+<script src="extras.js"></script>
+
+<style>
+  #invite { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: #f7e9e4; color: #7a5c2e; transition: opacity .8s; }
+  #invite.gone { opacity: 0; pointer-events: none; }
+  #envelope { position: relative; width: min(340px, 86vw); height: 220px; margin-top: 160px; padding: 0; border: 0; background: #e8cfa8; cursor: pointer; perspective: 800px; animation: bob 2s ease-in-out infinite; }
+  #envelope span { position: absolute; }
+  .flap { inset: 0 0 auto; height: 60%; background: #d9b98a; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .7s, z-index 0s .35s; z-index: 3; }
+  .front { inset: 0; background: #e8cfa8; clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); z-index: 2; }
+  .card { left: 8%; right: 8%; top: 12px; height: 180px; background: #fffdf9; border: 2px solid #c9a24b; z-index: 1; padding-top: 16px;
+          font: italic 16px Georgia, serif; color: #7a5c2e; transition: transform 1s .7s; }
+  .card b { display: block; margin: 8px; font: 34px "Great Vibes", cursive; }
+  .seal { left: calc(50% - 26px); top: 105px; width: 52px; height: 52px; line-height: 52px; border-radius: 50%; background: #b23a63; color: white; z-index: 4; transition: opacity .3s; }
+  .open { animation: none !important; }
+  .open .flap { transform: rotateX(180deg); z-index: 0 !important; }
+  .open .card { transform: translateY(-110px); }
+  .open .seal { opacity: 0; }
+  @keyframes bob { 50% { translate: 0 -10px; } }
+  @media (prefers-reduced-motion: reduce) { #envelope { animation: none; } #invite, .flap, .card { transition: none !important; } }
+</style>
+<div id="invite">
+  <h2 style="font:44px 'Great Vibes',cursive;margin:0">You are invited</h2>
+  <button id="envelope" aria-label="Open the invitation">
+    <span class="card">to celebrate the wedding of<b>Mr and Ms Aydalla</b></span>
+    <span class="front"></span><span class="flap"></span><span class="trim"></span><span class="bloom left">❀✿</span><span class="bloom right">✿❀</span><span class="seal">A</span>
+  </button>
+  <p>Tap the envelope to open</p>
+</div>
+<script>
+  (() => {
+    let seen = false;
+    try { seen = sessionStorage.getItem('invited'); } catch (e) {}
+    if (seen) { invite.remove(); return; }
+    envelope.focus();
+    envelope.onclick = () => {
+      envelope.onclick = null;
+      envelope.classList.add('open');
+      try { sessionStorage.setItem('invited', '1'); } catch (e) {}
+      setTimeout(() => invite.classList.add('gone'), 3000);
+      setTimeout(() => { invite.remove(); document.querySelector('[aria-label="Celebrate"]')?.click(); }, 3800);
+    };
+  })();
+</script>
+
+<style>
+  .front { background: radial-gradient(#c9a24b55 1.5px, transparent 2px) 0 0 / 18px 18px, linear-gradient(160deg, #f0dab8, #e3c294); }
+  .flap { background: linear-gradient(#cda869, #e3c294); border-top: 5px double #fffdf9; }
+  .trim { inset: 8px; border: 2px dashed #9a7630; z-index: 2; pointer-events: none; transition: opacity .3s; }
+  .bloom { bottom: 16px; z-index: 2; font-size: 30px; color: #b23a63; text-shadow: 0 1px 0 #fff; }
+  .bloom.left { left: 18px; }
+  .bloom.right { right: 18px; }
+  .seal { font: italic bold 24px/52px Georgia, serif; border: 3px double #f7dbe0; box-sizing: content-box; left: calc(50% - 29px); box-shadow: 0 4px 10px #0004; }
+  .card { box-shadow: inset 0 0 0 5px #fffdf9, inset 0 0 0 6px #c9a24b; }
+  .open .trim { opacity: 0; }
+</style>

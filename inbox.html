@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Couple’s inbox</title>
+<style>
+  body { font-family: Georgia, serif; text-align: center; margin: 0; background: #fdf9f3; color: #5c4a3a; }
+  nav { padding: 16px; background: #fffdf9; border-bottom: 3px double #c9a24b; text-align: right; }
+  a, button { display: inline-block; background: #b08a3e; color: white; border: 0; border-radius: 30px; padding: 10px 22px; margin: 0 4px; font: 15px Georgia, serif; text-decoration: none; cursor: pointer; }
+  main { max-width: 520px; margin: 0 auto; padding: 20px; }
+  input { padding: 10px 16px; font: 16px Georgia, serif; border: 2px solid #e6d3a8; border-radius: 30px; margin: 4px; }
+  article { background: white; border: 1px solid #c9a24b; border-radius: 14px; padding: 16px; margin: 14px 0; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; white-space: normal; }
+  .thumbs div { width: 130px; text-align: center; }
+  .thumbs img { width: 130px; height: 130px; object-fit: cover; border-radius: 8px; }
+  .danger { background: #c0392b; }
+  #posts article { white-space: normal; transition: .4s; }
+  #posts article.leaving { opacity: 0; transform: translateX(60px) scale(.9); }
+  #posts .row { margin: 0; padding: 10px 0; border-top: 1px solid #c9a24b; }
+  #posts .thumbs { padding-top: 10px; border-top: 1px solid #c9a24b; }
+  #posts .comment { display: flex; justify-content: space-between; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+  #posts strong { display: block; padding-bottom: 8px; }
+  .danger { font-size: 12px; padding: 5px 12px; margin: 4px 0; flex: none; transition: transform .25s, box-shadow .25s; }
+  .danger:hover, .danger:focus-visible { transform: translateY(-3px); box-shadow: 0 6px 10px #0004; }
+  .danger:active { transform: scale(.92); }
+  #letters article button { margin: 6px 14px 0 0; }
+  #posts .danger { font-size: 14px; padding: 9px 18px; }
+  #posts .thumbs { flex-wrap: nowrap; overflow-x: auto; }
+  #posts .thumbs div { flex: none; width: 150px; }
+</style>
+
+<nav><a href="index.html">Home</a><a href="gallery.html">Gallery</a></nav>
+<main>
+  <div id="login">
+    <h1>Couple’s login</h1>
+    <input id="pass" type="password" placeholder="Password" aria-label="Password">
+    <button onclick="signIn()">Log in</button>
+    <p id="error"></p>
+    <hr style="margin:28px 0">
+    <h2>Admin login</h2>
+    <input id="adminPass" type="password" placeholder="Admin password" aria-label="Admin password">
+    <button onclick="adminIn()">Log in as admin</button>
+    <p id="adminError"></p>
+  </div>
+  <div id="admin" hidden>
+    <h1>Manage posts</h1>
+    <button onclick="location.reload()">Log out</button>
+    <p id="stats"></p>
+    <input type="search" placeholder="Search posts" aria-label="Search posts" oninput="for (const c of posts.children) c.hidden = !c.textContent.toLowerCase().includes(this.value.toLowerCase())">
+    <div id="posts"></div>
+  </div>
+  <div id="inbox" hidden>
+    <h1>Anonymous messages</h1>
+    <button onclick="location.reload()">Log out</button>
+    <p id="total"></p>
+    <input id="findBox" type="search" placeholder="Search messages" aria-label="Search messages" oninput="showLetters()">
+    <button onclick="exportLetters()">Download all</button>
+    <div id="letters"></div>
+  </div>
+</main>
+
+<script>
+  const PASSWORD = '12345'; // change this
+
+  function signIn() {
+    if (pass.value !== PASSWORD) { error.textContent = 'Wrong password.'; return; }
+    login.hidden = true;
+    inbox.hidden = false;
+    showLetters();
+  }
+
+  function readLetters() {
+    try { return JSON.parse(localStorage.getItem('letters')) || []; } catch (e) { return []; }
+  }
+  function writeLetters(all) {
+    try { localStorage.setItem('letters', JSON.stringify(all)); } catch (e) {}
+    showLetters();
+  }
+  function showLetters() {
+    const all = readLetters();
+    const word = findBox.value.toLowerCase();
+    total.textContent = all.length + ' messages, ' + all.filter(l => l.star).length + ' favorites';
+    letters.textContent = all.length ? '' : 'No messages yet.';
+    all.map((l, n) => [l, n]).reverse().sort((x, y) => !!y[0].star - !!x[0].star)
+      .filter(([l]) => l.text.toLowerCase().includes(word))
+      .forEach(([l, n]) => {
+        const card = document.createElement('article');
+        card.textContent = l.text + '\n\n— Anonymous, ' + l.date + '\n';
+        card.append(
+          button(l.star ? '★ Favorite' : '☆ Favorite', () => { all[n].star = !l.star; writeLetters(all); }),
+          button('Delete', () => { if (confirm('Delete this message?')) { all.splice(n, 1); writeLetters(all); } }));
+        letters.append(card);
+      });
+  }
+  function exportLetters() {
+    const link = document.createElement('a');
+    const text = readLetters().map(l => l.date + '\n' + l.text).join('\n\n---\n\n');
+    link.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+    link.download = 'messages.txt';
+    link.click();
+  }
+  pass.onkeydown = e => { if (e.key === 'Enter') signIn(); };
+
+  const ADMIN_PASSWORD = '12345'; // change this
+
+  function adminIn() {
+    if (adminPass.value !== ADMIN_PASSWORD) { adminError.textContent = 'Wrong password.'; return; }
+    login.hidden = true;
+    admin.hidden = false;
+    showPosts();
+  }
+  adminPass.onkeydown = e => { if (e.key === 'Enter') adminIn(); };
+
+  function withStore(mode, run) {
+    const open = indexedDB.open('aydalla', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('photos', { autoIncrement: true });
+    open.onerror = () => alert('This browser could not open photo storage.');
+    open.onsuccess = () => run(open.result.transaction('photos', mode).objectStore('photos'));
+  }
+
+  function button(label, action) {
+    const b = document.createElement('button');
+    b.className = 'danger';
+    b.textContent = label;
+    b.onclick = action;
+    return b;
+  }
+
+  function showPosts() {
+    withStore('readonly', store => {
+      const found = [];
+      store.openCursor(null, 'prev').onsuccess = e => {
+        const cursor = e.target.result;
+        if (cursor) { found.push([cursor.key, cursor.value]); cursor.continue(); return; }
+        posts.textContent = found.length ? '' : 'No posts.';
+        stats.textContent = found.length + ' posts, ' + found.reduce((sum, [, v]) => sum + (v.files ? v.files.length : 1), 0) + ' pictures';
+        found.forEach(([key, value]) => addRow(key, value));
+      };
+    });
+  }
+
+  function addRow(key, value) {
+    const card = document.createElement('article');
+    card.dataset.key = key;
+    const title = document.createElement('strong');
+    title.textContent = (value.name && (value.files || value.file) ? value.name : 'Mr and Ms Aydalla') ;
+    const words = document.createElement('p');
+    words.className = 'row';
+    words.textContent = 'Caption: ' + (value.caption || '(none)');
+    const thumbs = document.createElement('div');
+    thumbs.className = 'thumbs';
+    const photos = value.files || [value.file || value];
+    photos.forEach((photo, i) => {
+      const box = document.createElement('div');
+      const img = new Image();
+      img.alt = 'Picture ' + (i + 1);
+      img.src = URL.createObjectURL(photo);
+      box.append(img, button('Delete picture', () => {
+        if (!confirm('Delete this picture?')) return;
+        if (photos.length === 1) { removePost(key); return; }
+        withStore('readwrite', store => {
+          store.put({ ...value, files: photos.filter((_, n) => n !== i) }, key);
+          store.transaction.oncomplete = showPosts;
+        });
+      }));
+      thumbs.append(box);
+    });
+    card.append(title, words, thumbs, button('Delete whole post', () => {
+      if (!confirm('Delete this whole post?')) return;
+      card.classList.add('leaving');
+      setTimeout(() => removePost(key), 400);
+    }));
+    let data = {};
+    try { data = JSON.parse(localStorage.getItem('post' + key)) || {}; } catch (e) {}
+    (data.comments || []).forEach((c, n) => {
+      const line = document.createElement('p');
+      line.className = 'row comment';
+      line.textContent = (c.name || 'Guest') + ': ' + (c.text ?? c) + ' ';
+      line.append(button('Delete comment', () => {
+        if (!confirm('Delete this comment?')) return;
+        data.comments.splice(n, 1);
+        try { localStorage.setItem('post' + key, JSON.stringify(data)); } catch (e) {}
+        showPosts();
+      }));
+      card.append(line);
+    });
+    posts.append(card);
+  }
+
+  function removePost(key) {
+    withStore('readwrite', store => {
+      store.delete(key);
+      store.transaction.oncomplete = () => {
+        try { localStorage.removeItem('post' + key); } catch (e) {}
+        showPosts();
+      };
+    });
+  }
+</script>
+<script src="extras.js"></script>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr and Ms Aydalla</title>
+<style>
+  body { font-family: Georgia, serif; text-align: center; margin: 0; min-height: 100vh;
+         color: #4a1d34; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201600%20900%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27s%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23d9ccf2%27/%3E%3Cstop%20offset%3D%27.6%27%20stop-color%3D%27%23ffd9e2%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ffe8c9%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%271600%27%20height%3D%27900%27%20fill%3D%27url%28%23s%29%27/%3E%3Ccircle%20cx%3D%271220%27%20cy%3D%27520%27%20r%3D%27110%27%20fill%3D%27%23fff3d6%27/%3E%3Cpath%20d%3D%27M0%20640Q350%20500%20750%20640T1600%20590V900H0Z%27%20fill%3D%27%23d69ab8%27/%3E%3Cpath%20d%3D%27M0%20750Q450%20640%20900%20760T1600%20720V900H0Z%27%20fill%3D%27%23a85c82%27/%3E%3C/svg%3E") center / cover fixed; }
+  nav { background: #7d2a4f; padding: 16px; display: flex; justify-content: flex-end; align-items: center; }
+  .logo { margin: 0 auto 0 0; width: 44px; height: 44px; line-height: 44px; text-align: center; border-radius: 50%; background: white; color: #7d2a4f; font-style: italic; font-weight: bold; }
+  nav a { color: white; margin: 0 14px; text-decoration: none; }
+  h1 { font-size: clamp(2rem, 8vw, 4rem); font-style: italic; margin: 60px 16px 0; }
+  .heart { font-size: 2rem; color: #b23a63; margin: 8px; }
+  .btn { display: inline-block; background: #b23a63; color: white; padding: 14px 30px;
+         border-radius: 30px; cursor: pointer; transition: .3s; }
+  .btn:hover, .btn:focus-within { transform: translateY(-10px); box-shadow: 0 14px 20px #7d2a4f55; }
+  input { position: absolute; opacity: 0; width: 1px; }
+  #gallery { padding: 30px; }
+  img { width: 180px; height: 180px; object-fit: cover; margin: 8px;
+        border: 8px solid white; box-shadow: 0 4px 12px #0003; }
+  .post { max-width: 420px; margin: 0 auto 28px; background: white; border-radius: 12px; overflow: hidden;
+          text-align: left; box-shadow: 0 4px 12px #0003; }
+  .post header { padding: 12px; font-weight: bold; }
+  .post img { display: block; width: 100%; height: auto; aspect-ratio: 1; margin: 0; border: 0; box-shadow: none; }
+  .post .body { padding: 10px 12px; }
+  .like { background: none; border: 0; font-size: 1.6rem; color: #b23a63; cursor: pointer; padding: 0; }
+  .post p { margin: 6px 0; overflow-wrap: anywhere; }
+  .post form { display: flex; flex-wrap: wrap; gap: 8px; }
+  .post form input.name { flex-basis: 100%; }
+  .post form input { position: static; opacity: 1; width: auto; flex: 1; padding: 8px; }
+  .post header { display: flex; justify-content: space-between; align-items: center; }
+  .menu { position: relative; font-weight: normal; }
+  .menu summary { list-style: none; cursor: pointer; font-size: 1.5rem; padding: 0 6px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu button { position: absolute; right: 0; top: 100%; white-space: nowrap; background: white; color: #c0392b;
+                 border: 1px solid #c9a24b; border-radius: 8px; padding: 10px 16px; cursor: pointer; z-index: 2; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .photos img:first-child:nth-last-child(odd), .photos img:only-child { grid-column: 1 / -1; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
+<style>
+  body { background: #fdf9f3; color: #5c4a3a; }
+  body::before, body::after { content: ""; position: fixed; width: min(260px, 40vw); aspect-ratio: 1; pointer-events: none; z-index: -1; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cellipse%20cx%3D%27150%27%20cy%3D%2750%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2810%20150%2050%29%27/%3E%3Cellipse%20cx%3D%27215%27%20cy%3D%2735%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%28-25%20215%2035%29%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%27150%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2880%2050%20150%29%27/%3E%3Cellipse%20cx%3D%2735%27%20cy%3D%27220%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%28115%2035%20220%29%27/%3E%3Cellipse%20cx%3D%27120%27%20cy%3D%27110%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2845%20120%20110%29%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2728%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2790.4%27%20cy%3D%2750.4%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2779.2%27%20cy%3D%2785.6%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2740.8%27%20cy%3D%2785.6%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2729.6%27%20cy%3D%2750.4%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2719.2%27%20fill%3D%27%23c9a24b%27/%3E%3Ccircle%20cx%3D%27135%27%20cy%3D%2717%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27152.1%27%20cy%3D%2729.6%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27145.8%27%20cy%3D%2749.4%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27124.2%27%20cy%3D%2749.4%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27117.9%27%20cy%3D%2729.6%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27135%27%20cy%3D%2735%27%20r%3D%2710.799999999999999%27%20fill%3D%27%23c9a24b%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27115%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2754.0%27%20cy%3D%27129.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2747.0%27%20cy%3D%27151.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2723.0%27%20cy%3D%27151.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2716.0%27%20cy%3D%27129.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27135%27%20r%3D%2712.0%27%20fill%3D%27%23c9a24b%27/%3E%3C/svg%3E") center / contain no-repeat; }
+  body::before { top: 70px; left: 0; }
+  body::after { bottom: 0; right: 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cg%20transform%3D%27rotate%28180%20130%20130%29%27%3E%3Cellipse%20cx%3D%27150%27%20cy%3D%2750%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2810%20150%2050%29%27/%3E%3Cellipse%20cx%3D%27215%27%20cy%3D%2735%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%28-25%20215%2035%29%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%27150%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2880%2050%20150%29%27/%3E%3Cellipse%20cx%3D%2735%27%20cy%3D%27220%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%28115%2035%20220%29%27/%3E%3Cellipse%20cx%3D%27120%27%20cy%3D%27110%27%20rx%3D%2734%27%20ry%3D%2713%27%20fill%3D%27%239db08f%27%20transform%3D%27rotate%2845%20120%20110%29%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2728%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2790.4%27%20cy%3D%2750.4%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2779.2%27%20cy%3D%2785.6%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2740.8%27%20cy%3D%2785.6%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2729.6%27%20cy%3D%2750.4%27%20r%3D%2732%27%20fill%3D%27%23f2c4ce%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2719.2%27%20fill%3D%27%23c9a24b%27/%3E%3Ccircle%20cx%3D%27135%27%20cy%3D%2717%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27152.1%27%20cy%3D%2729.6%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27145.8%27%20cy%3D%2749.4%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27124.2%27%20cy%3D%2749.4%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27117.9%27%20cy%3D%2729.6%27%20r%3D%2718%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%27135%27%20cy%3D%2735%27%20r%3D%2710.799999999999999%27%20fill%3D%27%23c9a24b%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27115%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2754.0%27%20cy%3D%27129.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2747.0%27%20cy%3D%27151.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2723.0%27%20cy%3D%27151.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2716.0%27%20cy%3D%27129.0%27%20r%3D%2720%27%20fill%3D%27%23f7dbe0%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27135%27%20r%3D%2712.0%27%20fill%3D%27%23c9a24b%27/%3E%3C/g%3E%3C/svg%3E"); }
+  nav { background: #fffdf9; border-bottom: 3px double #c9a24b; }
+  nav a { color: #7a5c2e; }
+  .logo { background: #c9a24b; color: white; }
+  h1 { font-family: "Great Vibes", cursive; font-style: normal; font-weight: 400; color: #9a7630; }
+  .heart { color: #c9a24b; }
+  .heart::before { content: "── "; }
+  .heart::after { content: " ──"; }
+  .btn, .post form button { background: #b08a3e; color: white; border: 0; border-radius: 30px; }
+  .post form button { padding: 8px 16px; }
+  .post { border: 1px solid #c9a24b; color: #5c4a3a; }
+</style>
+
+<style>
+  nav a { display: inline-block; background: #b08a3e; color: white; margin: 0 6px; padding: 10px 22px; border-radius: 30px; transition: .3s; }
+  nav a:hover, nav a:focus-visible { transform: translateY(-5px); box-shadow: 0 8px 12px #7a5c2e55; }
+</style>
+<style>
+  #gallery { padding: 16px 10px; }
+  .post { width: 100%; box-sizing: border-box; }
+  .post header { justify-content: flex-start; gap: 10px; }
+  .avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+            background: linear-gradient(135deg, #f2c4ce, #b08a3e); color: white; border: 2px solid #c9a24b; }
+  .menu { margin-left: auto; }
+  .post form input { box-sizing: border-box; min-width: 0; font: 16px Georgia, serif; padding: 10px 16px;
+                     background: #fdf9f3; color: #5c4a3a; border: 2px solid #e6d3a8; border-radius: 30px; outline: none; transition: .3s; }
+  .post form input:focus { border-color: #b08a3e; border-radius: 8px; box-shadow: 0 0 0 3px #c9a24b33; }
+  .menu button { font: 15px Georgia, serif; background: #c0392b; color: white; border: 0; border-radius: 30px; transition: .3s; }
+  .menu button:hover, .menu button:focus-visible { transform: translateY(-4px); box-shadow: 0 8px 12px #0004; }
+  @media (min-width: 800px) { .post { max-width: 620px; } }
+</style>
+<style>
+  .post .caption { margin: 0; padding: 0 12px 12px; white-space: pre-wrap; }
+  .menu .drop { position: absolute; right: 0; top: 100%; z-index: 2; padding: 12px; background: white;
+                border: 2px solid #c9a24b; border-radius: 14px; box-shadow: 0 6px 16px #0003; }
+  .menu .drop button { position: static; }
+</style>
+<style>
+  .like small { font-size: .85rem; margin-left: 5px; vertical-align: middle; }
+  .tile { position: relative; padding: 0; border: 0; background: none; cursor: pointer; }
+  .tile:first-child:nth-last-child(odd), .tile:only-child { grid-column: 1 / -1; }
+  .post .tile img { width: 100%; height: 100%; }
+  .tile span { position: absolute; inset: 0; display: grid; place-items: center; background: #0008; color: white; font-size: 2rem; }
+  .show { width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: #000; }
+  .show .track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .show img { flex: 0 0 100%; width: 100%; height: 100%; margin: 0; border: 0; box-shadow: none; object-fit: contain; scroll-snap-align: center; }
+  .show button { position: absolute; background: #fff3; color: white; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 1.5rem; cursor: pointer; }
+  .show .close { top: 12px; right: 12px; z-index: 1; }
+  .show .prev { left: 10px; top: 46%; }
+  .show .next { right: 10px; top: 46%; }
+  .show p { position: absolute; bottom: 8px; width: 100%; margin: 0; text-align: center; color: white; }
+</style>
+<style>
+  .post .photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+  .post .photos .tile { flex: 0 0 calc((100% - 6px) / 3); aspect-ratio: 1; }
+  .post .photos .tile:only-child { flex-basis: 100%; }
+  .post .photos .tile:first-child:nth-last-child(2), .post .photos .tile:first-child:nth-last-child(2) ~ .tile { flex-basis: calc((100% - 3px) / 2); }
+</style>
+
+<style>@media (max-width:500px){ nav { padding:10px; } nav a { margin:0 2px; padding:8px 12px; } }</style><style>
+  .like { display: inline-block; transition: transform .2s; }
+  .like:hover { transform: scale(1.2); }
+  .like.pop { animation: pop .45s ease; }
+  @keyframes pop { 40% { transform: scale(1.6); } 70% { transform: scale(.85); } }
+</style>
+<style>
+  .menu .drop button { display: block; width: 100%; margin: 4px 0; background: #b08a3e; color: white; padding: 9px 16px; }
+  .editor { padding: 0 12px 12px; }
+  .editor textarea { box-sizing: border-box; width: 100%; padding: 10px; font: 16px Georgia, serif; border: 2px solid #c9a24b; border-radius: 12px; }
+  .editor button { background: #b08a3e; color: white; border: 0; border-radius: 30px; padding: 7px 18px; margin: 6px 8px 0 0; cursor: pointer; }
+</style>
+
+<nav><span class="logo">A</span><a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="inbox.html">Login</a></nav>
+<h1>Our gallery</h1>
+<div class="heart">♥</div>
+<div id="gallery"></div>
+
+<script>
+  function withStore(mode, run) {
+    const open = indexedDB.open('aydalla', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('photos', { autoIncrement: true });
+    open.onerror = () => alert('This browser could not open photo storage.');
+    open.onsuccess = () => run(open.result.transaction('photos', mode).objectStore('photos'));
+  }
+
+  withStore('readonly', store => {
+    const found = [];
+    store.openCursor(null, 'prev').onsuccess = e => {
+      const cursor = e.target.result;
+      if (cursor) { found.push([cursor.key, cursor.value]); cursor.continue(); return; }
+      if (!found.length) gallery.textContent = 'No pictures yet. Upload some on the Home page.';
+      found.forEach(([key, file]) => addPost(key, file));
+    };
+  });
+
+  function openShow(urls, start) {
+    const box = document.createElement('dialog');
+    box.className = 'show';
+    box.innerHTML = '<button class="close" aria-label="Close">✕</button><div class="track"></div>' +
+      '<button class="prev" aria-label="Previous">‹</button><button class="next" aria-label="Next">›</button><p></p>';
+    const track = box.querySelector('.track');
+    urls.forEach(url => { const img = new Image(); img.src = url; img.alt = ''; track.append(img); });
+    const at = () => Math.round(track.scrollLeft / track.clientWidth);
+    const count = () => box.querySelector('p').textContent = (at() + 1) + ' / ' + urls.length;
+    const go = i => track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    track.onscroll = count;
+    box.querySelector('.prev').onclick = () => go(at() - 1);
+    box.querySelector('.next').onclick = () => go(at() + 1);
+    box.querySelector('.close').onclick = () => box.close();
+    box.onkeydown = e => { if (e.key === 'ArrowLeft') go(at() - 1); if (e.key === 'ArrowRight') go(at() + 1); };
+    const extra = document.createElement('div');
+    extra.style.cssText = 'position:absolute;top:12px;left:12px;display:flex;gap:8px';
+    extra.innerHTML = '<button style="position:static" aria-label="Play slideshow">▶</button><button style="position:static" aria-label="Download picture">⬇</button>';
+    const [play, save] = extra.children;
+    let timer;
+    play.onclick = () => {
+      if (timer) { clearInterval(timer); timer = 0; play.textContent = '▶'; return; }
+      play.textContent = '❚❚';
+      timer = setInterval(() => go((at() + 1) % urls.length), 2500);
+    };
+    save.onclick = () => {
+      const link = document.createElement('a');
+      link.href = urls[at()];
+      link.download = 'aydalla-' + (at() + 1) + '.jpg';
+      link.click();
+    };
+    box.onclose = () => { clearInterval(timer); box.remove(); };
+    box.append(extra);
+    document.body.append(box);
+    box.showModal();
+    track.scrollLeft = start * track.clientWidth;
+    count();
+  }
+
+  function addPost(key, file) {
+    let data = { liked: false, comments: [] };
+    try { data = JSON.parse(localStorage.getItem('post' + key)) || data; } catch (e) {}
+    const save = () => { try { localStorage.setItem('post' + key, JSON.stringify(data)); } catch (e) {} };
+
+    const post = document.createElement('article');
+    post.className = 'post';
+    post.dataset.key = key;
+    post.innerHTML = '<header>Mr and Ms Aydalla</header><div class="photos"></div>' +
+      '<div class="body"><button class="like" aria-label="Heart"></button><div class="list"></div>' +
+      '<form><input class="text" placeholder="Add a comment" aria-label="Comment" required><button>Post</button></form></div>';
+    if (file.caption) {
+      const text = document.createElement('p');
+      text.className = 'caption';
+      text.textContent = file.caption;
+      post.querySelector('.photos').before(text);
+    }
+    const urls = (file.files || [file.file || file]).map(photo => URL.createObjectURL(photo));
+    urls.slice(0, 5).forEach((url, i) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'tile';
+      const img = new Image();
+      img.alt = 'Picture ' + (i + 1);
+      img.src = url;
+      tile.append(img);
+      if (i === 4 && urls.length > 5) {
+        const more = document.createElement('span');
+        more.textContent = '+' + (urls.length - 5);
+        tile.append(more);
+      }
+      tile.onclick = () => openShow(urls, i);
+      post.querySelector('.photos').append(tile);
+    });
+    post.querySelector('header').textContent = file.files || file.file ? file.name : 'Mr and Ms Aydalla';
+
+    const head = post.querySelector('header');
+    if (file.date) {
+      const when = document.createElement('small');
+      when.textContent = new Date(file.date).toLocaleDateString();
+      head.append(when);
+    }
+    const avatar = document.createElement('span');
+    avatar.className = 'avatar';
+    avatar.textContent = Array.from(head.firstChild.textContent.trim())[0].toUpperCase();
+    head.prepend(avatar);
+
+    const menu = document.createElement('details');
+    menu.className = 'menu';
+    menu.innerHTML = '<summary aria-label="Post options">⋯</summary><div class="drop"><button type="button">Edit caption</button><button type="button">Copy caption</button><button type="button">Save pictures</button></div>';
+    head.append(menu);
+    const [edit, copy, download] = menu.querySelectorAll('button');
+    edit.onclick = () => {
+      menu.open = false;
+      if (post.querySelector('.editor')) return;
+      const editor = document.createElement('div');
+      editor.className = 'editor';
+      editor.innerHTML = '<textarea rows="3" maxlength="300" aria-label="Caption"></textarea><button type="button">Save</button><button type="button">Cancel</button>';
+      const [box, ok, cancel] = editor.children;
+      box.value = file.caption || '';
+      cancel.onclick = () => editor.remove();
+      ok.onclick = () => {
+        if (!(file.files || file.file)) file = { files: [file], name: 'Mr and Ms Aydalla' };
+        file = { ...file, caption: box.value.trim() };
+        withStore('readwrite', store => {
+          store.put(file, key);
+          store.transaction.oncomplete = () => {
+            let line = post.querySelector('.caption');
+            if (!line) {
+              line = document.createElement('p');
+              line.className = 'caption';
+              post.querySelector('.photos').before(line);
+            }
+            line.textContent = file.caption;
+            editor.remove();
+          };
+        });
+      };
+      post.querySelector('.photos').before(editor);
+      box.focus();
+    };
+    copy.onclick = () => {
+      menu.open = false;
+      navigator.clipboard?.writeText(file.caption || '');
+    };
+    download.onclick = () => {
+      menu.open = false;
+      (file.files || [file.file || file]).forEach((photo, i) => {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(photo);
+        link.download = 'aydalla-' + key + '-' + (i + 1) + '.jpg';
+        link.click();
+      });
+    };
+
+    const like = post.querySelector('.like');
+    data.by ??= [];
+    const me = () => {
+      try { return (localStorage.getItem('who') || '').trim().toLowerCase() || 'guest'; } catch (e) { return 'guest'; }
+    };
+    const draw = () => {
+      const liked = data.by.includes(me());
+      const count = document.createElement('small');
+      count.textContent = data.by.length;
+      like.replaceChildren(liked ? '♥' : '♡', count);
+      like.setAttribute('aria-pressed', liked);
+    };
+    like.onclick = () => {
+      data.by = data.by.includes(me()) ? data.by.filter(n => n !== me()) : [...data.by, me()];
+      draw();
+      save();
+      like.classList.remove('pop');
+      void like.offsetWidth;
+      like.classList.add('pop');
+    };
+    draw();
+
+    const list = post.querySelector('.list');
+    const show = comment => {
+      const p = document.createElement('p');
+      const who = document.createElement('strong');
+      who.textContent = (comment.name || 'Guest') + ': ';
+      p.append(who, comment.text ?? comment);
+      list.append(p);
+    };
+    data.comments.forEach(show);
+
+    post.querySelector('form').onsubmit = e => {
+      e.preventDefault();
+      const box = e.target.querySelector('.text');
+      let name = 'Guest';
+      try { name = (localStorage.getItem('who') || '').trim() || name; } catch (err) {}
+      const text = box.value.trim();
+      if (!text) return;
+      data.comments.push({ name, text });
+      show({ name, text });
+      save();
+      box.value = '';
+    };
+    gallery.append(post);
+  }
+</script>
+
+<canvas id="fw" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5"></canvas>
+<script>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const fw = document.getElementById('fw');
+    const ctx = fw.getContext('2d');
+    let sparks = [];
+    const size = () => { fw.width = innerWidth; fw.height = innerHeight; };
+    size();
+    addEventListener('resize', size);
+
+    function burst() {
+      const x = Math.random() * fw.width, y = Math.random() * fw.height * 0.6;
+      const color = ['#e0527a', '#c9a24b', '#8e6bd1', '#3fa7a0'][Math.floor(Math.random() * 4)];
+      for (let i = 0; i < 60; i++) {
+        const a = Math.random() * Math.PI * 2, v = Math.random() * 4 + 1;
+        sparks.push({ x, y, dx: Math.cos(a) * v, dy: Math.sin(a) * v, life: 1, color });
+      }
+    }
+    burst();
+    const timer = setInterval(burst, 900);
+    setTimeout(() => clearInterval(timer), 1900);
+    setTimeout(() => fw.remove(), 3000);
+
+    (function draw() {
+      ctx.clearRect(0, 0, fw.width, fw.height);
+      sparks = sparks.filter(s => s.life > 0);
+      for (const s of sparks) {
+        s.x += s.dx; s.y += s.dy; s.dy += 0.04; s.life -= 0.015;
+        ctx.globalAlpha = Math.max(s.life, 0);
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    })();
+  })();
+</script>
+
+<script>
+  (() => {
+    const bar = document.createElement('p');
+    bar.innerHTML = '<input type="search" placeholder="Search name, caption, comment" aria-label="Search posts" style="position:static;opacity:1;width:min(260px,70vw);padding:10px;border-radius:30px;border:1px solid #c9a24b"> ' +
+      '<select aria-label="Sort posts" style="padding:9px;border-radius:30px"><option>Newest</option><option>Most liked</option></select>';
+    gallery.before(bar);
+    gallery.style.cssText = 'display:flex;flex-direction:column;align-items:center';
+    const [search, sort] = bar.children;
+    const apply = () => gallery.querySelectorAll('.post').forEach(post => {
+      post.hidden = !post.textContent.toLowerCase().includes(search.value.trim().toLowerCase());
+      post.style.order = sort.value === 'Most liked' ? -Number(post.querySelector('.like small').textContent) : 0;
+    });
+    search.oninput = sort.onchange = apply;
+  })();
+</script>
+<script src="extras.js"></script>
